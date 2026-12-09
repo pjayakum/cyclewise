@@ -109,6 +109,22 @@ Stored values are checked against the list of real type ids before use, and stor
 - The result's topic buttons use `aria-pressed` and `aria-controls`, and focus moves to the opened topic.
 - Next.js keeps recently visited pages mounted but hidden, so element ids are prefixed with the type slug to stay unique.
 
+## Deployment
+
+Both parts deploy to Vercel as two projects built from this one repository:
+
+| Project | Root directory | What Vercel does |
+| --- | --- | --- |
+| BFF | `bff` | Detects Express and runs the app exported by `src/app.ts` as one serverless function |
+| Web app | `./` | Builds Next.js; `CYCLEWISE_API_URL` points at the BFF's production domain |
+
+Every push to `main` redeploys both. The BFF has to be reachable when the web app builds, because pages are prerendered from its data. If BFF content changes without a web deploy, pages pick it up within an hour (Decision 3).
+
+Two details were found by running Vercel's build locally before the first deploy, rather than by a failing production deploy:
+
+- Vercel compiles the BFF's TypeScript to JavaScript but kept the `.ts` import paths, which would have crashed at runtime. `rewriteRelativeImportExtensions` in `bff/tsconfig.json` fixes this.
+- A top-level `api/` folder is treated as serverless functions, which is why the BFF lives in `bff/`.
+
 ## Testing strategy
 
 | What | How | Why there |

@@ -2,6 +2,8 @@
 
 A PCOS wellness web app. A short quiz suggests which of four common PCOS patterns your answers point to, then shows food, workout, and lifestyle ideas for that pattern.
 
+**Live demo: [cyclewise-app-pi.vercel.app](https://cyclewise-app-pi.vercel.app)**
+
 > **Health note.** CycleWise is general wellness information, not medical advice. The quiz suggests a likely pattern; it can't diagnose PCOS or its type. The quiz scoring and recommendations are a first draft written by a developer and **need review by a clinician** before real people rely on them.
 
 ## What it does
@@ -12,6 +14,19 @@ A PCOS wellness web app. A short quiz suggests which of four common PCOS pattern
 - **Thyroid check**: some thyroid symptoms look like PCOS. When answers point that way, the result suggests asking for a thyroid test.
 - **Type guides** (`/types`, `/types/[slug]`): compare the four types (insulin-resistant, adrenal, inflammatory, post-pill) and read a full plan for each. The app remembers the type you chose.
 
+## Screenshots
+
+| Home | Quiz result |
+| --- | --- |
+| ![Home page: "What's driving your PCOS?" with a button to start the quiz](docs/screenshots/home.png) | ![Quiz result suggesting insulin-resistant PCOS, with the reasons and a topic picker showing food ideas](docs/screenshots/result.png) |
+
+<details>
+<summary>Quiz result on mobile</summary>
+
+<img src="docs/screenshots/result-mobile.png" alt="The same quiz result on a phone-sized screen, showing tests to ask a doctor about" width="320">
+
+</details>
+
 ## Tech stack
 
 | Layer | Choice |
@@ -19,6 +34,7 @@ A PCOS wellness web app. A short quiz suggests which of four common PCOS pattern
 | Frontend | Next.js 16 (App Router, React Server Components), React 19, TypeScript |
 | Styling | Tailwind CSS 4 |
 | Backend-for-frontend | Node.js 24, Express 5 REST API, TypeScript (run natively by Node, no build step) |
+| Hosting | Vercel: the web app and the BFF are two projects from this repo |
 | Testing | Node's built-in test runner (`node:test`) |
 
 ## Architecture in one paragraph
