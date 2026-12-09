@@ -7,9 +7,9 @@
     "build": "next build",
     "start": "next start",
     "lint": "eslint",
-    "dev:api": "npm --prefix api run dev",
-    "start:api": "npm --prefix api start",
-    "test:api": "npm --prefix api test",
+    "dev:bff": "npm --prefix bff run dev",
+    "start:bff": "npm --prefix bff start",
+    "test:bff": "npm --prefix bff test",
     "test": "node --test \"lib/**/*.test.ts\""
   },
   "dependencies": {

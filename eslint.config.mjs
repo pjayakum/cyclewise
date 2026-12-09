@@ -13,7 +13,7 @@ const eslintConfig = defineConfig([
     "build/**",
     "next-env.d.ts",
     // The Express API is a separate package with its own tooling.
-    "api/**",
+    "bff/**",
   ]),
 ]);
 

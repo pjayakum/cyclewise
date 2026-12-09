@@ -1,4 +1,4 @@
-import type { Recommendation, SampleMeal } from "@/api/src/types";
+import type { Recommendation, SampleMeal } from "@/bff/src/types";
 
 /**
  * Plan content shared by the type pages (server) and the quiz result

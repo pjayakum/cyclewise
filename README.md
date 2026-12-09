@@ -18,44 +18,44 @@ A PCOS wellness web app. A short quiz suggests which of four common PCOS pattern
 | --- | --- |
 | Frontend | Next.js 16 (App Router, React Server Components), React 19, TypeScript |
 | Styling | Tailwind CSS 4 |
-| Backend | Node.js 24, Express 5 REST API, TypeScript (run natively by Node, no build step) |
+| Backend-for-frontend | Node.js 24, Express 5 REST API, TypeScript (run natively by Node, no build step) |
 | Testing | Node's built-in test runner (`node:test`) |
 
 ## Architecture in one paragraph
 
-The browser only talks to Next.js. Next.js server components fetch content from the Express API (a backend-for-frontend pattern), cache it, and prerender every page as static HTML that refreshes hourly. The API owns the content and the TypeScript types that describe it; the frontend imports those types, so a change to the API's data shape fails type-checking in the frontend. Quiz scoring is the one piece of logic that runs in the browser, so health answers stay on the user's device.
+The UI never imports content directly: it fetches it from a backend-for-frontend (BFF), an Express API in `bff/`. The browser only talks to Next.js, whose server components call the BFF, cache the results, and prerender every page as static HTML that refreshes hourly. The BFF owns the content and the TypeScript types that describe it; the frontend imports those types, so a change to the BFF's data shape fails type-checking in the frontend. Quiz scoring is the one piece of logic that runs in the browser, so health answers stay on the user's device.
 
 See [ARCHITECTURE.md](ARCHITECTURE.md) for the diagram, the reasoning behind each decision, and the trade-offs.
 
 ## Running it locally
 
-You need Node.js 22.18 or later (the API runs TypeScript files directly).
+You need Node.js 22.18 or later (the BFF runs TypeScript files directly).
 
 ```bash
 npm install
-npm install --prefix api
+npm install --prefix bff
 
-# Terminal 1: the API on http://localhost:4000
-npm run dev:api
+# Terminal 1: the BFF (Express API) on http://localhost:4000
+npm run dev:bff
 
 # Terminal 2: the web app on http://localhost:3000
 npm run dev
 ```
 
-The web app reads the API's address from `CYCLEWISE_API_URL` and defaults to `http://localhost:4000`. Because pages are prerendered, `npm run build` also needs the API running.
+The web app reads the BFF's address from `CYCLEWISE_API_URL` and defaults to `http://localhost:4000`. Because pages are prerendered, `npm run build` also needs the BFF running.
 
 ### Scripts
 
 | Command | What it does |
 | --- | --- |
 | `npm run dev` | Web app in development mode |
-| `npm run build` / `npm start` | Production build and server (API must be running) |
-| `npm run dev:api` | API with auto-restart on file changes |
+| `npm run build` / `npm start` | Production build and server (BFF must be running) |
+| `npm run dev:bff` | BFF with auto-restart on file changes |
 | `npm test` | Quiz-scoring unit tests |
-| `npm run test:api` | API route tests |
+| `npm run test:bff` | BFF route tests |
 | `npm run lint` | ESLint |
 
-## API
+## API (BFF)
 
 | Method and path | Returns |
 | --- | --- |
@@ -75,9 +75,9 @@ app/                  Next.js routes and UI
   types/              Type comparison and /types/[slug] detail pages
   components/         Shared UI: header/footer, logo, plan lists, persisted selection
 lib/
-  api.ts              Server-only API client with caching
+  api.ts              Server-only client for the BFF, with caching
   quiz-scoring.ts     Pure scoring function, plus its tests
-api/                  Express API (its own package)
+bff/                  Backend-for-frontend: Express API (its own package)
   src/app.ts          Routes and error handling (createApp, testable without a port)
   src/server.ts       Starts the server
   src/types.ts        Data contract shared with the frontend
@@ -88,7 +88,7 @@ api/                  Express API (its own package)
 ## Testing
 
 - **Quiz scoring** (`lib/quiz-scoring.test.ts`, 20 tests): each type's typical answers produce that type, mixed answers produce a second match, neutral answers produce "unclear", thyroid signs add the note, and "None of these" options clear other choices.
-- **API** (`api/test/`, 12 tests): each route's status codes and response shapes, the JSON 404s, and consistency of the quiz data (every option id unique, every score refers to a real type).
+- **BFF** (`bff/test/`, 12 tests): each route's status codes and response shapes, the JSON 404s, and consistency of the quiz data (every option id unique, every score refers to a real type).
 
 The UI was checked by hand and with scripted browser runs at desktop and mobile widths: keyboard navigation, focus moving to new content, and no hydration warnings. Those scripts aren't part of the repo yet; adding Playwright tests to CI is the next step.
 
@@ -101,7 +101,7 @@ Quiz answers are real radio buttons and checkboxes in fieldsets labelled by the 
 This is a portfolio project, built in December 2026. It isn't a production service and has no users or user data.
 
 - The health content and quiz weights need clinical review.
-- Content lives in TypeScript files in the API rather than a database; there are no accounts or saved results.
+- Content lives in TypeScript files in the BFF rather than a database; there are no accounts or saved results.
 - Browser tests are not automated in CI yet.
 
 Built with Claude Code as an AI pair programmer. I set the product direction and architecture, reviewed the changes, and can walk through any part of the code.

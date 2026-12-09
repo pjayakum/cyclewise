@@ -1,5 +1,5 @@
 {
-  "name": "cyclewise-api",
+  "name": "cyclewise-bff",
   "version": "0.1.0",
   "private": true,
   "type": "module",

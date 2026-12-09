@@ -55,3 +55,8 @@ export function createApp({
 
   return app;
 }
+
+// Vercel runs this file as a serverless function and expects the app as the
+// default export. Locally, src/server.ts starts its own app with listen();
+// tests call createApp() to get a fresh one.
+export default createApp();

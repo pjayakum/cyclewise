@@ -1,8 +1,8 @@
 import { cacheLife, cacheTag } from "next/cache";
-import type { PcosType, Quiz } from "@/api/src/types";
+import type { PcosType, Quiz } from "@/bff/src/types";
 
 /**
- * Client for the CycleWise Express API (see /api). Server-side only: these
+ * Client for the CycleWise BFF, the Express API in /bff. Server-side only: these
  * run in Server Components, so the browser never calls the API directly.
  *
  * Responses are cached with `use cache`, which keeps every page prerendered:
@@ -54,7 +54,7 @@ async function request(path: string) {
     return await fetch(url, { cache: "no-store" });
   } catch (cause) {
     throw new Error(
-      `Couldn't reach the CycleWise API at ${url}. Is it running? Start it with "npm run dev:api", or set CYCLEWISE_API_URL.`,
+      `Couldn't reach the CycleWise API at ${url}. Is it running? Start it with "npm run dev:bff", or set CYCLEWISE_API_URL.`,
       { cause },
     );
   }

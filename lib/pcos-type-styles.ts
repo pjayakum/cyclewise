@@ -1,10 +1,10 @@
-import type { PcosTypeId, RecommendationCategory } from "@/api/src/types";
+import type { PcosTypeId, RecommendationCategory } from "@/bff/src/types";
 
 export type {
   PcosType,
   PcosTypeId,
   RecommendationCategory,
-} from "@/api/src/types";
+} from "@/bff/src/types";
 
 /**
  * Presentation for PCOS types. Content comes from the API (lib/api.ts);

@@ -1,7 +1,7 @@
 import assert from "node:assert/strict";
 import { describe, it } from "node:test";
-import type { PcosTypeId, Quiz } from "../api/src/types.ts";
-import { QUIZ } from "../api/src/data/quiz.ts";
+import type { PcosTypeId, Quiz } from "../bff/src/types.ts";
+import { QUIZ } from "../bff/src/data/quiz.ts";
 import {
   scoreQuiz,
   toggleAnswer,

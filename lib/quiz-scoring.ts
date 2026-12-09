@@ -3,7 +3,7 @@ import type {
   Quiz,
   QuizOption,
   QuizQuestion,
-} from "@/api/src/types";
+} from "@/bff/src/types";
 
 /** Chosen option ids, by question id. Single-choice questions hold one id. */
 export type QuizAnswers = Record<string, string[]>;

@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { useEffect, useId, useMemo, useRef, useState } from "react";
-import type { PcosType, Quiz, QuizQuestion } from "@/api/src/types";
+import type { PcosType, Quiz, QuizQuestion } from "@/bff/src/types";
 import { ArrowLeftIcon, ArrowRightIcon } from "@/app/components/icons";
 import {
   BulletList,
